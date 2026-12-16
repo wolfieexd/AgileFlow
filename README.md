@@ -6,6 +6,14 @@ AgileFlow helps software teams of 3–10 people plan projects, break user storie
 
 [Kanban board in dark mode](docs/board.png) · [Mobile dashboard](docs/mobile.png)
 
+## Video Demonstration
+
+[Download the narrated project walkthrough (MP4)](https://github.com/wolfieexd/AgileFlow/releases/download/v1.0.0/AgileFlow_Demo.mp4)
+
+The demonstration covers the application workflow, technology stack,
+project hierarchy, Kanban board, asynchronous report generation,
+failure recovery, API documentation and security.
+
 ## Key features
 
 - Organize projects by owner, membership, status and target date.
