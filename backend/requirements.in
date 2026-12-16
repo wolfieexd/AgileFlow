@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+sqlalchemy>=2,<2.1
+alembic
+pyjwt
+argon2-cffi
+email-validator
+pytest
+httpx
+ruff

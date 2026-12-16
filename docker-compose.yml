@@ -1,0 +1,35 @@
+x-python: &python
+  build: ./backend
+  volumes: [agile-data:/data]
+  environment:
+    DB_PATH: /data/agile.db
+    ENVIRONMENT: ${ENVIRONMENT:-development}
+    JWT_SECRET: ${JWT_SECRET:-}
+    HTTPS: ${HTTPS:-0}
+services:
+  migrate:
+    <<: *python
+    command: python -m alembic upgrade head
+  api:
+    <<: *python
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health',timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    ports: ["127.0.0.1:8000:8000"]
+  worker:
+    <<: *python
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    command: python -m app.worker
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    depends_on:
+      api: {condition: service_healthy}
+    ports: ["127.0.0.1:5173:80"]
+volumes:
+  agile-data: {}
