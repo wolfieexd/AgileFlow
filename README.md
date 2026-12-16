@@ -164,4 +164,4 @@ AI-assisted development tools, including OpenAI Codex, were used for architectur
 
 **Sujan S**  
 B.Tech Computer Science and Engineering, graduating batch 2027  
-SRM Institute of Science and Technology, Ramapuram
+SRM Institute of Science and Technology, Ramapuram, Chennai
